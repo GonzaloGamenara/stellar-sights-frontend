@@ -1,23 +1,34 @@
-# 🌌 Stellar Sights – Frontend  
-**Explora sistemas estelares y descubre planetas lejanos desde tu navegador.**
+# Stellar Sights · Frontend
 
-Una página web interactiva y responsiva desarrollada con **HTML, CSS y JavaScript puro**, diseñada para ofrecer una experiencia envolvente al explorar sistemas planetarios reales obtenidos de la API de exoplanetas de la NASA.
+Explorador de sistemas planetarios reales, con datos del **NASA Exoplanet Archive**.
 
-## 🚀 Características
+**[Ver demo](https://stellar-sights.netlify.app/)** · [Backend (proxy)](https://github.com/GonzaloGamenara/stellar-sights-backend)
 
-- 🎛️ **Interfaz responsiva** y adaptable a distintos dispositivos  
-- ✨ **8 botones de sistemas solares aleatorios** cargados desde una API  
-- 🪐 Exploración **uno a uno de los planetas** que componen cada sistema  
-- 🌍 Opciones de **idioma**, **control de volumen** y **accesibilidad**  
-- ℹ️ Sección de **información** integrada sobre el proyecto y navegación
+![Stellar Sights](docs/screenshot.webp)
 
-## 🧩 Tecnologías
+## Qué hace
+- Carga seis sistemas planetarios al azar en cada visita.
+- Permite recorrer cada planeta del sistema con sus datos: masa, radio, temperatura, distancia, período orbital y densidad.
+- Fondo de estrellas animado, sonido de lanzamiento y control de volumen.
+- Español e inglés.
+- Responsivo, de escritorio a celular.
 
-- **HTML5**
-- **CSS3**
-- **JavaScript (Vanilla)**
+## Cómo está hecho
+- **HTML, CSS y JavaScript**, sin frameworks.
+- Los datos llegan desde un [backend propio en Node.js y Express](https://github.com/GonzaloGamenara/stellar-sights-backend), que consulta la API de la NASA y evita las restricciones de CORS del navegador.
 
-## 🔗 Integración
+```
+Navegador  →  Proxy (Node + Express, Render)  →  NASA Exoplanet Archive (TAP)
+```
 
-Este frontend está diseñado para conectarse a un servidor proxy que permite acceder a la API pública de exoplanetas de la NASA, superando restricciones CORS.  
-La interfaz consume los datos de manera dinámica y está preparada para adaptarse a futuras mejoras como animaciones, generación de planetas o visualizaciones en 3D.
+> El backend corre en un plan gratuito: la primera carga puede tardar 1 o 2 minutos mientras el servidor se despierta.
+
+## Correrlo localmente
+Es un sitio estático: serví la carpeta `public/` con cualquier servidor, por ejemplo:
+
+```bash
+npx serve public
+```
+
+---
+Hecho por [Gonzalo Gamenara](https://portafolio-blond-six.vercel.app).
